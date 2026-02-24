@@ -1,0 +1,20 @@
+groups:
+  - name: memory-alerts
+    rules:
+      - alert: HighMemoryUsage
+        expr: (jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes{area="heap"}) * 100 > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High heap memory usage ({{ $value }}%)"
+          description: "Heap memory is above 80% for more than 2 minutes."
+
+      - alert: CriticalMemoryUsage
+        expr: (jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes{area="heap"}) * 100 > 95
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical heap memory usage ({{ $value }}%)"
+          description: "Heap memory is above 95%. Possible OOM risk."
